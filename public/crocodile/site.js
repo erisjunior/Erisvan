@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),pt=$('#pt'),en=$('#en'),mb=$('#mb'),zm=$('#zm');let lang='pt',loaded=false;
 const save=l=>{try{localStorage.setItem('lang',l)}catch(e){}};
 async function setLang(l,go){
-  if(l==='en'&&!loaded){try{const r=await fetch('en.html');if(!r.ok)throw 0;en.innerHTML=await r.text();loaded=true;watch(en)}catch(e){en.innerHTML='<p style="padding:40px">Could not load the English version. Please reload the page.</p>'}}
+  if(l==='en'&&!loaded){try{const r=await fetch('/crocodile/en.html');if(!r.ok)throw 0;en.innerHTML=await r.text();loaded=true;watch(en)}catch(e){en.innerHTML='<p style="padding:40px">Could not load the English version. Please reload the page.</p>'}}
   lang=l;pt.hidden=l!=='pt';en.hidden=l!=='en';document.documentElement.lang=l==='pt'?'pt-BR':'en';mb.textContent=l==='pt'?'Capítulos':'Chapters';
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));save(l);menu(false);
   if(go){const t=document.getElementById(go);if(t)t.scrollIntoView()}
@@ -19,7 +19,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.addEventListener('click',e=>{
   if(e.target.closest('.menu a'))menu(false);
   if(e.target.closest('.logo')){e.preventDefault();scrollTo(0,0);menu(false)}
-  const z=e.target.closest('img[data-z]');if(z){const i=zm.querySelector('img');i.src='zoom/'+z.dataset.z+'.jpg';i.alt=z.alt;zm.showModal()}
+  const z=e.target.closest('img[data-z]');if(z){const i=zm.querySelector('img');i.src='/crocodile/zoom/'+z.dataset.z+'.jpg';i.alt=z.alt;zm.showModal()}
 });
 zm.addEventListener('click',()=>zm.close());
 document.addEventListener('click',async e=>{
