@@ -22,6 +22,12 @@ document.addEventListener('click',e=>{
   const z=e.target.closest('img[data-z]');if(z){const i=zm.querySelector('img');i.src='zoom/'+z.dataset.z+'.jpg';i.alt=z.alt;zm.showModal()}
 });
 zm.addEventListener('click',()=>zm.close());
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.pixb');if(!b)return;const a=b.closest('.apoio'),m=a.querySelector('.pixm'),t=a.dataset.pix;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){const f=document.createElement('textarea');f.value=t;f.style.cssText='position:fixed;opacity:0';document.body.append(f);f.select();try{ok=document.execCommand('copy')}catch(_){}f.remove()}
+  if(!ok){const r=document.createRange();r.selectNodeContents(a.querySelector('.pk b'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  m.textContent=ok?'Copiado. No app do banco, abra o Pix Copia e Cola, cole e digite o valor.':'Não deu para copiar sozinho. Copie a chave aleatória acima.';
+});
 watch(pt);
 const cta=()=>document.body.classList.toggle('past',scrollY>innerHeight*.9);addEventListener('scroll',cta,{passive:true});cta();
 const route=()=>{const h=location.hash.slice(1);if(!h||h==='top')return;const l=h.startsWith('en')&&(h==='en'||h.startsWith('en-'))?'en':'pt';if(l!==lang||l==='en')setLang(l,h)};

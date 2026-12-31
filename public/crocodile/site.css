@@ -85,3 +85,10 @@ dl.terms>div{grid-template-columns:minmax(0,1fr);gap:2px}
 @media(max-width:760px){.matarr{width:auto}.matarr svg{display:block;width:44px;margin:12px auto 14px}.atk>div{overflow:visible}.atk{padding-top:14px}}
 .guide .mat .mt{margin:0}
 @media(min-width:761px) and (max-width:900px){:root{--m:calc((100vw - 48px)/185);--p:1.5px}}
+.guide .apoio p{margin:0}.guide .apoio .pk{margin:6px 0 12px;overflow-wrap:anywhere}.pixb{font:400 18px/1 Anton;text-transform:uppercase;background:var(--blue);color:#fff;border:0;padding:13px 18px;min-height:44px;cursor:pointer}.pixb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.pixm{display:block;font-size:16px;font-weight:600}.pixm:not(:empty){margin-top:10px}
+@media(max-width:760px){.apoio{padding:18px!important}.apoio img{display:none}.apoio h4{font-size:26px}.pixb{width:100%}}
+@media(max-width:760px){.of figure.cd{width:104px!important}.of{gap:14px}.g4.seq{--m:calc((100vw - 66px)/100)}.g4 .stp{flex:0 0 calc((100% - 52px)/2)!important}.g4 .arr{flex:0 0 52px!important}.g4 .plus{flex:0 0 100%!important;text-align:center;margin:8px 0!important}.g4 .stp.du{flex:0 0 100%!important;justify-content:center;gap:12px}.g4 .stp.du figure.cd{width:92px!important;margin:0!important}}
+@media(max-width:760px){.ph-c{flex-wrap:wrap}}
+
+.bt.pdf{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+@media(max-width:760px){.hc{flex-wrap:wrap}.bt.pdf{flex:1 0 100%}}

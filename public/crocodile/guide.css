@@ -665,3 +665,20 @@ ul.fal li { font-size:max(var(--n,13px),calc(9.8*var(--p))); }
 .c4 { gap:calc(2.4*var(--m)); }
 .c4 a { padding:calc(2*var(--m)) calc(3.4*var(--m)) !important; }
 .c4 b { font-size:max(var(--n,13px),calc(15*var(--p))) !important; }
+.apoio { display:flex; gap:calc(5*var(--m)); align-items:center; border:calc(.35*var(--m)) dashed var(--blue); padding:calc(1.8*var(--m)) calc(4*var(--m)); margin-top:calc(3*var(--m)); background:var(--paper); position:relative; }
+.apoio img { width:calc(26*var(--m)); height:calc(26*var(--m)); flex:none; }
+.apoio .ck { font:800 max(var(--n,13px),calc(8.6*var(--p))) "Barlow Condensed"; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); }
+.apoio h4 { font:400 max(var(--n,13px),calc(16*var(--p)))/1.2 Anton; letter-spacing:0; text-transform:uppercase; margin:calc(.4*var(--m)) 0 calc(.8*var(--m)); }
+.apoio p { margin:0; font-size:max(var(--n,13px),calc(9.8*var(--p))); line-height:1.35; }
+.apoio .pk { margin-top:calc(1*var(--m)); }
+.apoio .pk i { font-style:normal; color:#5d5950; }
+.of { display:flex; gap:calc(5*var(--m)); border-top:calc(.4*var(--m)) solid var(--ink); padding:calc(3.4*var(--m)) 0; margin-top:calc(1*var(--m)); }
+.of h4 { font:400 max(var(--n,13px),calc(15*var(--p)))/1.15 Anton; letter-spacing:0; text-transform:uppercase; margin:0 0 calc(.8*var(--m)); }
+.of p { font-size:max(var(--n,13px),calc(10*var(--p))); line-height:1.4; margin:0 0 calc(1.2*var(--m)); }
+.of .vs4 { font-weight:700; }
+.of .vs4 i { font:800 max(var(--n,13px),calc(9*var(--p))) "Barlow Condensed"; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); margin-right:calc(1*var(--m)); }
+.stp.du { width:calc(32*var(--m)); display:flex; flex-wrap:wrap; justify-content:space-between; }
+.stp.du .sc { flex-basis:100%; }
+.g4 { justify-content:space-between; }
+.g4 + p { margin-top:calc(3*var(--m)); }
+.nota { border-left:calc(1.6*var(--m)) solid var(--blue); background:#E3E5F3; padding:calc(2.6*var(--m)) calc(4*var(--m)); font-size:max(var(--n,13px),calc(10*var(--p))); line-height:1.4; margin:calc(.6*var(--m)) 0 calc(3*var(--m)); }
