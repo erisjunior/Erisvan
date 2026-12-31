@@ -13,6 +13,7 @@
 
 .card {
   aspect-ratio: 5/7;
+  min-height: 380px;
   perspective: 1400px;
 }
 

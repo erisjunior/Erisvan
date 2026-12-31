@@ -15,7 +15,7 @@ export function Card({
   subtitle,
   text,
   facts,
-  link,
+  links,
   children,
 }: CardProps) {
   const [flipped, setFlipped] = useState(false);
@@ -59,9 +59,11 @@ export function Card({
           </dl>
           <p>{text}</p>
           <div className={styles.actions}>
-            <a ref={linkRef} href={link.href}>
-              {link.label}
-            </a>
+            {links.map(({ label, href }, i) => (
+              <a key={href} ref={i === 0 ? linkRef : undefined} href={href}>
+                {label}
+              </a>
+            ))}
             <button type="button" onClick={() => flip(false)}>
               Desvirar
             </button>

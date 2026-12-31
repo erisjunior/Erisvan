@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ReactNode } from "react";
-import { BranchesArt, SlimeArt } from "./art";
+import { BranchesArt, RunnerArt } from "./art";
 import regionalPhoto from "./foto-regional.jpg";
 
 export type CardData = {
@@ -8,7 +8,7 @@ export type CardData = {
   subtitle: string;
   text: string;
   facts: [label: string, value: string][];
-  link: { label: string; href: string };
+  links: { label: string; href: string }[];
   art: ReactNode;
 };
 
@@ -17,24 +17,29 @@ export const cards: CardData[] = [
   {
     name: "Jogos",
     subtitle: "Meu jogo está a caminho",
-    text: "Um idle de criaturas: seu time de slimes luta sozinho, absorve os inimigos e vira algo novo.",
+    text: "Um pega-pega 1 contra 1 em pixel art: pegue embalo, corte no dash e use a arena para escapar.",
     facts: [
-      ["Gênero", "Idle de criaturas"],
-      ["Plataforma", "PC"],
+      ["Gênero", "Pega-pega arcade"],
+      ["Plataforma", "PC e celular"],
       ["Situação", "Em desenvolvimento"],
     ],
-    link: { label: "Ver o canal", href: "https://www.youtube.com/@erisvamos" },
-    art: <SlimeArt />,
+    links: [
+      { label: "Ver o canal", href: "https://www.youtube.com/@erisvamos" },
+    ],
+    art: <RunnerArt />,
   },
   {
     name: "One Piece",
     subtitle: "Top 8 no Regional de São Paulo",
-    text: "Também criei o LigaMenos10, um site só para trocar cartas de One Piece, sem dinheiro no meio.",
+    text: "Fiz um guia do Mr.0 Crocodile e o LigaMenos10, site para trocar cartas sem dinheiro no meio.",
     facts: [
       ["Regional de São Paulo", "Top 8"],
       ["Líder", "Xebec"],
     ],
-    link: { label: "Abrir o LigaMenos10", href: "https://ligamenos10.com" },
+    links: [
+      { label: "Ler o guia", href: "/crocodile" },
+      { label: "LigaMenos10", href: "https://ligamenos10.com" },
+    ],
     art: (
       <Image
         src={regionalPhoto}
@@ -51,7 +56,7 @@ export const cards: CardData[] = [
       ["Onde", "GitHub"],
       ["Usuário", "erisjunior"],
     ],
-    link: { label: "Abrir o GitHub", href: "https://github.com/erisjunior" },
+    links: [{ label: "Abrir o GitHub", href: "https://github.com/erisjunior" }],
     art: <BranchesArt />,
   },
 ];
