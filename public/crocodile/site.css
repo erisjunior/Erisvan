@@ -28,7 +28,7 @@ h3.sec{font:400 27px/1.12 Anton;text-transform:uppercase;border-bottom:2.5px sol
 footer{border-top:2px solid var(--ink);padding:16px 0 70px;color:var(--gray)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--blue);color:#fff;text-decoration:none;font:400 18px/1 Anton;padding:15px 18px;border:3px solid var(--paper);box-shadow:0 0 0 3px var(--ink)}
 #zm{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}#zm::backdrop{background:rgba(20,20,20,.88)}#zm img{display:block;height:min(86vh,calc(92vw*1.397));width:auto;max-width:none;border-radius:16px;background:var(--ink)}#zm button{position:absolute;right:8px;top:8px;width:46px;height:46px;font:400 30px/1 Anton;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
-@media(max-width:1239px){.wrap{display:block;padding:0 20px 60px}#mb{display:block}.guide{margin:auto}.menu{display:none}.mo .menu{display:block;position:fixed;inset:56px 0 0;top:56px;max-height:none;z-index:45;background:var(--paper);padding:22px 20px 90px}.mo{overflow:hidden}.menu a{min-height:46px;font-size:18px}}
+@media(max-width:1239px){.wrap{display:block;padding:0 20px 60px}#mb{display:block}.guide{margin:auto}.menu{display:none}.mo .menu{display:block;position:fixed;align-self:stretch;overscroll-behavior:contain;inset:56px 0 0;top:56px;max-height:none;z-index:45;background:var(--paper);padding:22px 20px 90px}.mo{overflow:hidden}.menu a{min-height:46px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .mat,.opp,.atk,.stp,.dstack{--n:11.5px}.wrap{margin-top:0}.lanes .lc p{hyphens:auto}
 @media(max-width:760px){
@@ -90,5 +90,12 @@ dl.terms>div{grid-template-columns:minmax(0,1fr);gap:2px}
 @media(max-width:760px){.of figure.cd{width:104px!important}.of{gap:14px}.g4.seq{--m:calc((100vw - 66px)/100)}.g4 .stp{flex:0 0 calc((100% - 52px)/2)!important}.g4 .arr{flex:0 0 52px!important}.g4 .plus{flex:0 0 100%!important;text-align:center;margin:8px 0!important}.g4 .stp.du{flex:0 0 100%!important;justify-content:center;gap:12px}.g4 .stp.du figure.cd{width:92px!important;margin:0!important}}
 @media(max-width:760px){.ph-c{flex-wrap:wrap}}
 
-.bt.pdf{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.bt.pdf{background:var(--paper);color:var(--ink);border-color:var(--ink)}
 @media(max-width:760px){.hc{flex-wrap:wrap}.bt.pdf{flex:1 0 100%}}
+
+/* .guide p zera a margem de cima; devolve o respiro depois de caixas e tabelas */
+.guide :is(.cycle,.grid2,.grid3,.gline,.mlist,.bad,.dkx,.parity,.lead-box)+p{margin-top:14px}
+.pn2{overflow-wrap:break-word}
+@media(max-width:760px){.gline:not(:has(.plus)) .arr{flex-basis:52px}}
+@media(max-width:380px){.gline:has(.plus) .stp .sc{font-size:11.5px}}
+@media(max-width:350px){.gline:has(.plus):not(.g4) .arr{flex-basis:32px;padding:0}.gline:has(.plus):not(.g4) .arr .al{font-size:10px}.gline:has(.plus):not(.g4) .plus{flex-basis:12px}.gline:has(.plus):not(.g4) .stp .sc{font-size:11px}}
