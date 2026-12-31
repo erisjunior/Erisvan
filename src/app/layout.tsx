@@ -1,11 +1,22 @@
 import "@/styles/globals.css";
-import { Fira_Code } from "next/font/google";
+import { Fira_Mono, Fira_Sans } from "next/font/google";
 
-const firaCode = Fira_Code({ subsets: ["latin"] });
+const firaMono = Fira_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+});
+
+const firaSans = Fira_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-sans",
+});
 
 export const metadata = {
-  title: "Erisvan",
-  description: "Antonio Erisvan - Site pessoal",
+  title: "Antônio Erisvan",
+  description:
+    "Dev, jogador de One Piece TCG e dono de um canal que mistura as duas coisas.",
 };
 
 export default function RootLayout({
@@ -14,10 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={firaCode.className} suppressHydrationWarning>
-        {children}
-      </body>
+    <html lang="pt-BR" className={`${firaMono.variable} ${firaSans.variable}`}>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

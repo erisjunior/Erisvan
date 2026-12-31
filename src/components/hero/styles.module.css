@@ -1,0 +1,147 @@
+.hero {
+  position: relative;
+  background: var(--gray);
+  min-height: clamp(660px, 94svh, 860px);
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding-block: 14px;
+  font-size: 16px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.nav a:first-child {
+  margin-right: auto;
+  font-weight: 700;
+}
+
+.text {
+  width: fit-content;
+  max-width: 100%;
+  padding-top: clamp(14px, 4vh, 48px);
+}
+
+.text h1 {
+  font-weight: 400;
+  font-size: clamp(23px, 3.4vw, 40px);
+  line-height: 1.15;
+}
+
+.text h1 b {
+  display: block;
+  font-size: clamp(70px, 13vw, 158px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  margin-left: -0.04em;
+}
+
+.intro {
+  max-width: 25em;
+  margin: 18px 0 20px;
+  font-size: 18px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: var(--white);
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.button:hover {
+  background: #000;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.button svg {
+  width: 22px;
+  flex: none;
+  fill: var(--purple);
+}
+
+.count {
+  max-width: 25em;
+  min-height: 26px;
+  margin: 10px 0 0;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 16px;
+}
+
+.chip {
+  position: absolute;
+  z-index: 1;
+  right: max(6vw, calc(50vw - 590px));
+  bottom: 14px;
+  width: clamp(230px, 38vw, 480px);
+}
+
+.sea {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% + 320px);
+  z-index: 2;
+  animation: sea 16s linear infinite;
+}
+
+.front {
+  z-index: 4;
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+
+@keyframes sea {
+  to {
+    transform: translateX(-160px);
+  }
+}
+
+.boat {
+  position: absolute;
+  z-index: 3;
+  left: 12vw;
+  bottom: 78px;
+  width: clamp(96px, 12vw, 150px);
+  animation: float 5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(7px) rotate(4deg);
+  }
+}

@@ -1,41 +1,33 @@
-import { Background } from "@/components/background";
-import { Star } from "@/components/star";
+import { About } from "@/components/about";
+import { Cards } from "@/components/cards";
+import { Contact } from "@/components/contact";
+import { Hero } from "@/components/hero";
 import { kv } from "@vercel/kv";
-import Link from "next/link";
-import { FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
-import styles from "./page.module.css";
+
+// O try/catch abaixo esconderia do Next que a página depende do banco,
+// e ela viraria estática com a contagem congelada no build.
+export const dynamic = "force-dynamic";
+
+async function getStars() {
+  try {
+    return (await kv.get<number>("stars")) ?? 0;
+  } catch (error) {
+    console.error("Não foi possível ler as estrelas", error);
+    return 0;
+  }
+}
 
 export default async function Home() {
-  const stars = (await kv.get<number>("stars")) ?? 0;
+  const stars = await getStars();
 
   return (
-    <main className={styles.main}>
-      <div className={styles.glass}>
-        <div>
-          <p>Antonio</p>
-          <p className={styles.highlight}>Erisvan</p>
-          <p>Alves Junior</p>
-        </div>
-        <div className={styles.social}>
-          <Link target="_blank" href="https://github.com/erisjunior">
-            <FaGithub size="1.5em" />
-          </Link>
-          <Link
-            target="_blank"
-            href="https://www.linkedin.com/in/antonioerisvan/"
-          >
-            <FaLinkedin size="1.5em" />
-          </Link>
-          <Link href="mailto:erisvan.junior.a@gmail.com?subject=Vamo bater um papo?">
-            <FaPaperPlane size="1.5em" />
-          </Link>
-        </div>
-        <div className={styles.star}>
-          Dê uma estrela e ajude a encher esse céu
-          <Star />
-        </div>
-      </div>
-      <Background stars={stars} />
-    </main>
+    <>
+      <Hero stars={stars} />
+      <main>
+        <Cards />
+        <About />
+      </main>
+      <Contact />
+    </>
   );
 }
