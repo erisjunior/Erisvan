@@ -7,8 +7,8 @@ export function About() {
         <h2 lang="en">A dev that’s never gonna be a senior.</h2>
         <div>
           <p>
-            Sou o Antônio. Gosto de abrir o editor, começar do zero e deixar a
-            câmera ligada enquanto o projeto toma forma.
+            Sou o Antônio. Gosto de abrir o editor, começar do zero e ver o
+            projeto tomar forma.
           </p>
           <p>
             Longe do código, estou montando deck de One Piece TCG ou jogando
