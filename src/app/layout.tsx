@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import { Fira_Mono, Fira_Sans } from "next/font/google";
+import Script from "next/script";
 
 const firaMono = Fira_Mono({
   subsets: ["latin"],
@@ -26,7 +27,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`${firaMono.variable} ${firaSans.variable}`}>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        {/* Vercel Web Analytics; o guia em public/crocodile tem a própria tag. */}
+        <Script src="/_vercel/insights/script.js" />
+      </body>
     </html>
   );
 }
